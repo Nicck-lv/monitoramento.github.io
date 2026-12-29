@@ -687,16 +687,7 @@ function vEduc(){
     <div class="card"><h3>Relatório do ano contratual</h3><p class="sub">${E.relatorio.periodo}</p><div class="mini"><div class="stat"><span>Participantes atendidos</span><b>${nf(E.relatorio.participantes)}</b></div><div class="stat"><span>Formulários respondidos</span><b>${E.relatorio.formularios}</b></div><div class="stat"><span>Atividades realizadas</span><b>${E.relatorio.realizadas}</b></div><div class="stat"><span>Atividades canceladas</span><b>${E.relatorio.canceladas}</b></div></div>
       <p class="note">Números agregados do relatório, em recorte diferente da planilha. Não somar com os valores ao lado.</p></div>
   </div>
-  <div class="sec"><h2>Registros de atividades</h2><span>Planilha de agendamentos</span></div>
-  <div class="card"><div class="toolbar">${chips([['all','Todos'],...statusOrder.map(s=>[s,s])],S.edu.status,'edustatus')}</div>
-    <div class="toolbar"><select id="edutype" data-in="edutype" aria-label="Tipo de atividade">${types.map(t=>`<option value="${esc(t)}"${S.edu.type===t?' selected':''}>${t==='all'?'Todos os tipos':esc(t)}</option>`).join('')}</select><input type="search" id="eduq" data-in="eduq" placeholder="Buscar grupo ou observação" value="${esc(S.edu.q)}"></div><div id="edutab"></div></div>`;
-}
-function eduTable(){
-  const el=$('#edutab');if(!el)return;const q=S.edu.q.toLowerCase();
-  const rows=eduRecs().filter(r=>(S.edu.status==='all'||r.status===S.edu.status)&&(S.edu.type==='all'||r.type===S.edu.type)&&(!q||(r.visitor+' '+r.notes).toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const sc={Realizada:'end',Cancelada:'thr','Não realizada':'thr',Agendada:'med'};
-  el.innerHTML=`<p class="note" style="margin:0 0 8px">${nf(rows.length)} registros${rows.length>S.edu.n?`, mostrando ${S.edu.n}`:''}</p><div class="tw"><table><thead><tr><th>Data</th><th>UC</th><th>Tipo</th><th>Grupo</th><th class="num">Pessoas</th><th>Situação</th></tr></thead><tbody>${rows.slice(0,S.edu.n).map(r=>`<tr><td style="white-space:nowrap">${fmtDate(r.date)}${r.start?`<br><small style="color:var(--muted)">${r.start}${r.end?'–'+r.end:''}</small>`:''}</td><td>${ucTag(r.uc)}</td><td>${esc(r.type)}</td><td>${esc(r.visitor)||'—'}${r.notes?`<br><small style="color:var(--muted)">${esc(r.notes)}</small>`:''}</td><td class="num">${r.n??'—'}</td><td><span class="badge ${sc[r.status]||''}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="6" style="color:var(--muted)">Nenhum registro com esses filtros.</td></tr>'}</tbody></table></div>${rows.length>S.edu.n?'<button class="more" data-act="edumore">Mostrar mais</button>':''}`;
-}
+
 
 /* ---------- 7. TERRITÓRIO ---------- */
 function vTerr(){
